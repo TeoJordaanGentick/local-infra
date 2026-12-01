@@ -77,12 +77,13 @@ rules = [
 	{"permit": "allow", "username": "@GEN1_MQTT_LORADIAN_DEVICE_USER@", "action": "publish", "topics": [
 		"TEL/LR/+/+/+/data", "TEL/LR/+/+/+/status", "TEL/LR/+/+/+/settingsEcho",
 		"TEL/LR/+/+/+/heart", "TEL/LR/+/+/+/error", "TEL/LR/+/+/+/diagnostics",
-		"TEL/LR/+/+/+/otaReq", "TEL/LR/+/+/+/otaState", "TEL/LR/+/+/+/cmdEcho"
+		"TEL/LR/+/+/+/otaReq", "TEL/LR/+/+/+/otaState", "TEL/LR/+/+/+/cmdEcho",
+		"TEL/LR/+/+/+/nodeSetEcho/+", "TEL/LR/+/+/+/nodeCmdEcho/+"
 	]}
 	# ── device: downlinks addressed to it or its nodes, and the server clock.
 	{"permit": "allow", "username": "@GEN1_MQTT_LORADIAN_DEVICE_USER@", "action": "subscribe", "topics": [
 		"TEL/LR/+/+/+/pgCfrm", "TEL/LR/+/+/+/settings", "TEL/LR/+/+/+/cmd", "TEL/LR/timestamp",
-		"TEL/LR/+/+/+/otaChunk"
+		"TEL/LR/+/+/+/otaChunk", "TEL/LR/+/+/+/nodeSet/+", "TEL/LR/+/+/+/nodeCmd/+"
 	]}
 
 	# ── nexus (every gen1 nexus; internal to the server): full pub/sub on gen1's
