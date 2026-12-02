@@ -139154,7 +139154,7 @@ n=c.c.i9()
 m=c.d
 if(m==null||m.length===0)m="unknown"
 l=t.s
-m=A.b([o,"Version: 0.2.0-staging","Build: dde57ac","Time (UTC): "+n,"Route: "+m],l)
+m=A.b([o,"Version: 0.2.0","Build: 189c183","Time (UTC): "+n,"Route: "+m],l)
 if(!p){o=A.b([],l)
 k=s.r
 if(k!=null)o.push("Domain: "+k)
@@ -139958,7 +139958,7 @@ $S:0}
 A.awG.prototype={
 a6w(){var s=0,r=A.i(t.T),q
 var $async$a6w=A.d(function(a,b){if(a===1)return A.e(b,r)
-for(;;)switch(s){case 0:q="dde57ac"
+for(;;)switch(s){case 0:q="189c183"
 s=1
 break
 case 1:return A.f(q,r)}})
@@ -177984,7 +177984,7 @@ A(a){var s,r=null,q=this.gal().a6($.azz(),t.y)?r:new A.bKJ(this),p=A.y(a).ok.Q
 if(p==null)p=r
 else{s=A.y(a).ax.k3
 s=p.aG(A.aC(100,s.C()>>>16&255,s.C()>>>8&255,s.C()&255))
-p=s}return A.ke(r,A.H("v0.2.0-staging",r,r,r,r,r,p,r,r,r),B.D,!1,B.arf,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,q,r,r,r,r,r,r)}}
+p=s}return A.ke(r,A.H("v0.2.0",r,r,r,r,r,p,r,r,r),B.D,!1,B.arf,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,q,r,r,r,r,r,r)}}
 A.bKJ.prototype={
 $0(){var s=this.a
 if(++s.w>=5){s.w=0
@@ -194759,9 +194759,9 @@ s($,"cQH","cnY",()=>{var q=t.N
 return A.a1(["Content-Type","application/json","SS-Version",$.co4()],q,q)})
 s($,"cQF","cnX",()=>A.cE(new A.bOE(),t.N))
 s($,"cQG","d3",()=>A.cE(new A.bOI(),t.L))
-s($,"cR9","co4",()=>{var q="0.2.0-staging",p=A.cko(q)
-if(p==null){p=A.cko(q)
-p.toString}return p})
+s($,"cR9","co4",()=>{var q=A.cko("0.2.0")
+if(q==null){q=A.cko("0.2.0")
+q.toString}return q})
 s($,"cR8","azw",()=>A.vW(A.cG7(),t.yd,t.y))
 s($,"cT2","c7y",()=>A.cE(new A.bWD(),t.UC))
 s($,"cQI","cnZ",()=>B.d1.a9(0,B.xG))
