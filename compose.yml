@@ -270,6 +270,57 @@ services:
         max-size: "1m"
         max-file: "3"
 
+  # ************************** gentick-hoststats (host and database sizes) **************************
+  # Serves GET /v1/host (CPU, memory, disk, per-engine data dir sizes, per-
+  # Postgres-db sizes) to other backends on backend-net; saamsaam-api is the first
+  # caller. Never published and never routed by nginx, so it carries no auth.
+  # Source, API and the reasoning behind this block:
+  # github.com/TeoJordaanGentick/gentick-hoststats (README "Deployment").
+  #
+  # Root with every capability dropped except DAC_READ_SEARCH: the engine data
+  # dirs are 0700/0750 and owned by each engine's uid, and DAC_READ_SEARCH lets
+  # the walk read and traverse them without write or ownership bypass.
+  #
+  # ONE READ-ONLY MOUNT PER ENGINE DIR, NEVER THE WHOLE ${HOST_DATA_ROOT}: the
+  # data root also holds the pragma (every secret on the box), and a process that
+  # can read any directory must not be able to reach it. A new engine gets its own
+  # mount here plus an entry in HOSTSTATS_ENGINES. The disk is measured through
+  # the postgres mount because /hostdata itself is the container's own filesystem.
+  # CPU and memory come from the container's /proc, which shows the host.
+  gentick-hoststats:
+    image: ghcr.io/teojordaangentick/gentick-hoststats:0.1.0-staging
+    container_name: gentick-hoststats
+    restart: unless-stopped
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH]
+    environment:
+      HOSTSTATS_DISKS: data=/hostdata/postgres
+      HOSTSTATS_ENGINES: postgres=/hostdata/postgres,mysql=/hostdata/mysql,questdb=/hostdata/questdb
+      HOSTSTATS_PG_HOST: postgres
+      HOSTSTATS_PG_USER: ${POSTGRES_USER}
+      HOSTSTATS_PG_PASSWORD: ${POSTGRES_PASSWORD}
+      HOSTSTATS_PG_DATABASE: ${POSTGRES_DB}
+      TZ: ${TZ}
+    volumes:
+      - ${HOST_DATA_ROOT}/postgres:/hostdata/postgres:ro
+      - ${HOST_DATA_ROOT}/mysql:/hostdata/mysql:ro
+      - ${HOST_DATA_ROOT}/questdb:/hostdata/questdb:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "/gentick-hoststats", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "local"
+      options:
+        max-size: "1m"
+        max-file: "3"
+
 
 # ------------------ Networks -------------------
 #

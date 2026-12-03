@@ -36,6 +36,7 @@ app-infra repo splits `compose.yml` from `public/compose.yml`; local-infra, like
 | `mqtt` (NanoMQ) | `emqx/nanomq:0.24.13-full` | `mqtt:1883` (tcp), `mqtt:8083` (ws) | `127.0.0.1:1883`, `127.0.0.1:8083` |
 | `questdb` | `questdb/questdb:9.4.0` | `questdb:9009` (ILP), `questdb:8812` (pgwire), `questdb:9000` (HTTP) | `127.0.0.1:9000` (console only) |
 | `redis` | `redis:8.8.0` | `redis:6379` | `127.0.0.1:6379` |
+| `gentick-hoststats` | `ghcr.io/teojordaangentick/gentick-hoststats` | `http://gentick-hoststats:8080` (`GET /v1/host`) | none |
 
 **Why these six.** `talosot` needs `nginx`, `mqtt`, `postgres`, `questdb`;
 `rms` needs `nginx`, `postgres`; `gen1` (LoRadian) needs `mysql`, `questdb`,
@@ -47,6 +48,12 @@ adds nothing. MySQL rather than gentick-infra's `mariadb`, because gen1 runs on
 MySQL. `cloudflared`, `leantime`, `vaultwarden`, `mailpit`,
 `n8n` from `gentick-infra` are server- or app-specific and are intentionally
 absent — add one only when a local app truly needs it.
+
+**`gentick-hoststats`** reports host CPU, memory, disk and per-engine and
+per-Postgres-database sizes to app backends (saamsaam-api's operator stats). It
+mounts each engine data dir read-only and never the whole `${HOST_DATA_ROOT}`,
+which holds the pragma; the reasons are in the comment above its block in
+`compose.yml` and in the service's own README.
 
 ---
 
@@ -73,7 +80,7 @@ Docker runs inside WSL on this box, so run it there:
 `wsl -e bash -lc 'cd /srv/local-infra && ./svc-build-env.sh && ./svc-gen-nanomq.sh && docker compose up -d'`.
 
 Check it: `curl -s http://localhost/healthz` → `ok`, and
-`docker ps` shows `nginx postgres mysql mqtt questdb redis` healthy.
+`docker ps` shows `nginx postgres mysql mqtt questdb redis gentick-hoststats` healthy.
 
 **Changing `nginx/nginx.conf` on a running box needs `docker compose restart
 nginx`.** The file is bind-mounted on its own, and a single-file bind mount is
