@@ -25,3 +25,11 @@
 *.woff2 binary
 *.png   binary
 *.ico   binary
+
+# Served web bundles are stored byte for byte as the build wrote them. Under
+# text=auto git turned the CRLF in the Flutter bundle's index.html,
+# manifest.json, service_worker.js, NOTICES and asset JSON into LF, so nginx on
+# the server served different bytes from the build. -text turns line-ending
+# conversion off for the whole tree, on add and on checkout. It comes last so it
+# also overrides the eol=lf rules above for any *.conf or *.yml under nginx/html.
+nginx/html/** -text
