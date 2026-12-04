@@ -287,6 +287,14 @@ services:
   # mount here plus an entry in HOSTSTATS_ENGINES. The disk is measured through
   # the postgres mount because /hostdata itself is the container's own filesystem.
   # CPU and memory come from the container's /proc, which shows the host.
+  #
+  # THE MOUNT SPLIT ALONE IS NOT ENOUGH; KEEP THE SECCOMP PROFILE. Docker's default
+  # seccomp profile allows open_by_handle_at(2) to any container holding
+  # DAC_READ_SEARCH. With it, an fd on any bind mount opens any inode on the same
+  # host filesystem by handle (the "shocker" escape), and the pragma shares a
+  # filesystem with the engine dirs. hoststats/seccomp.json is Docker's default
+  # profile with open_by_handle_at and name_to_handle_at removed, so both fail
+  # with EPERM. Source and regeneration: README, "Services provided".
   gentick-hoststats:
     image: ghcr.io/teojordaangentick/gentick-hoststats:0.1.0-staging
     container_name: gentick-hoststats
@@ -295,6 +303,9 @@ services:
     read_only: true
     cap_drop: [ALL]
     cap_add: [DAC_READ_SEARCH]
+    security_opt:
+      # Relative to this compose file's directory (compose reads it client-side).
+      - seccomp=./hoststats/seccomp.json
     environment:
       HOSTSTATS_DISKS: data=/hostdata/postgres
       HOSTSTATS_ENGINES: postgres=/hostdata/postgres,mysql=/hostdata/mysql,questdb=/hostdata/questdb

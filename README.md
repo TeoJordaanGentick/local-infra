@@ -55,6 +55,19 @@ mounts each engine data dir read-only and never the whole `${HOST_DATA_ROOT}`,
 which holds the pragma; the reasons are in the comment above its block in
 `compose.yml` and in the service's own README.
 
+`hoststats/seccomp.json` is the seccomp profile the service runs under: Docker's
+default profile with `open_by_handle_at` and `name_to_handle_at` removed, so both
+fail with `EPERM`. It is needed because Docker's default profile allows
+`open_by_handle_at` to any container holding `DAC_READ_SEARCH`, and with it an fd
+on any bind mount opens any inode on the same filesystem by handle, the pragma
+included. The mount split and the profile together keep the pragma out; neither
+does alone. Source: `seccomp/default.json` from `github.com/moby/profiles` at tag
+`seccomp/v0.2.3`, the version Docker Engine 29.6.2 vendors (`docker-v29.6.2`
+`go.mod`); only those two names were removed, nothing else changed. When the box's
+Docker moves to a release that vendors a newer `moby/profiles/seccomp`, refetch
+that version's `default.json` and remove the same two names again (`jq` or a few
+lines of Python), rather than editing the file by hand.
+
 ---
 
 ## Quick start
@@ -390,6 +403,8 @@ local-infra/
   nginx/
     nginx.conf                server_name routing (talosot default + rms template)
     html/<app>/index.html     bind-mount targets; placeholders until a build lands
+  hoststats/
+    seccomp.json              gentick-hoststats seccomp profile (see "Services provided")
   nanomq/
     nanomq.conf                          broker config
     nanomq_pwd.conf.example              tracked; real file generated + gitignored

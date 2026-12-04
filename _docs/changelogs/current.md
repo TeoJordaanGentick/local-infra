@@ -12,7 +12,10 @@ unreleased section and is copied to `v<X.Y.Z>.md` at release.
   `http://gentick-hoststats:8080/v1/host` for app backends (saamsaam-api's operator
   stats first). `backend-net` only, no published port, read-only container, root
   with only `DAC_READ_SEARCH`, one read-only mount per engine data dir and never
-  the whole `${HOST_DATA_ROOT}`, which holds the pragma. No new pragma keys: it
+  the whole `${HOST_DATA_ROOT}`, which holds the pragma, and a custom seccomp
+  profile (`hoststats/seccomp.json`: Docker's default minus `open_by_handle_at`
+  and `name_to_handle_at`) so the capability cannot open the pragma by file
+  handle through a mount. No new pragma keys: it
   reuses `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`.
 - gen1 LoRadian stage 1: a `mysql` service (8.4.13, `gen1` database on first
   boot); three NanoMQ accounts — LoRadian device, gen1-loradian-nexus and a
