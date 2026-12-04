@@ -66,7 +66,9 @@ does alone. Source: `seccomp/default.json` from `github.com/moby/profiles` at ta
 `go.mod`); only those two names were removed, nothing else changed. When the box's
 Docker moves to a release that vendors a newer `moby/profiles/seccomp`, refetch
 that version's `default.json` and remove the same two names again (`jq` or a few
-lines of Python), rather than editing the file by hand.
+lines of Python), rather than editing the file by hand. Then recreate the
+container: `docker compose up -d --force-recreate gentick-hoststats`. Compose
+hashes the profile's path, not its contents, so a plain `up -d` keeps the old profile.
 
 ---
 
