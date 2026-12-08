@@ -56,5 +56,8 @@ unreleased section and is copied to `v<X.Y.Z>.md` at release.
   `text=auto` stored them with LF, so nginx served different bytes from the build.
 
 ### Changed
+- **gen1 console served as a static bundle** from `nginx/html/gen1` (with its
+  `config.json`) instead of proxied to gen1-infra's `gen1-web-staging` container:
+  this laptop is gen1 staging only (Teo, 2026-12-08).
 - `svc-build-env.sh` and `svc-gen-nanomq.sh` at svc-scripts 0.1.3: the generator
   takes its account list from the ACL template's `@<KEY>_USER@` tokens.

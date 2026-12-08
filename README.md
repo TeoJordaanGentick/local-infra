@@ -124,7 +124,7 @@ edit** — the per-app names use the `.localhost` TLD, which browsers send to
 | `http://talosot.localhost/` | same as above | `talosot-api:8080` | same |
 | `http://rms.localhost/` | rms React SPA (`nginx/html/rms`) | `rms-api:8080` | — |
 | `http://saamsaam.localhost/`, `https://sm.teojordaan.com/` | saamsaam Flutter SPA (`nginx/html/saamsaam`) | `saamsaam-api:8080` (prefix stripped) | — |
-| `http://gen1.localhost/`, `https://gen-1.teojordaan.com/` | gen1 **staging** console container (`gen1-web-staging:8080`), everything proxied | — (the console calls `gen1api.` directly) | no bundle in `nginx/html/` |
+| `http://gen1.localhost/`, `https://gen-1.teojordaan.com/` | gen1 console Flutter SPA (`nginx/html/gen1`, staging build) | — (the console calls `gen1api.` directly) | `/config.json` is the console's runtime config |
 | `http://gen1api.localhost/`, `https://gen1api.teojordaan.com/` | — (API only) | `gen1-api-staging:80` (everything, path kept) | `/query/` → `go-data:80` |
 | `http://mqtt.localhost`, `wss://mqtt.teojordaan.com` (bare), and `/mqtt` on either | — (only `/` and `/mqtt`; anything else 404) | — | both WS → `mqtt:8083/mqtt` |
 
@@ -135,11 +135,15 @@ vhost; `server_name` is what routes them. The tunnel's connector currently runs
 from `saamsaam-infra` (`saamsaam-cloudflared`), so these hostnames are up only
 while that stack runs.
 
-The gen1 vhosts point at gen1-infra's **staging** slot containers (`gen1-web-staging`,
-`gen1-api-staging`, and `go-data` for `/query/`), resolved per request, so nginx
-starts with gen1 down and those vhosts answer 502 until it is up. The web bundle
-is not in `nginx/html/`: the console container serves it. The `gen1-` prefix is
-gen1-infra's `PROJECT_NAME`.
+This laptop is gen1 staging only. The console is a static bundle in
+`nginx/html/gen1`, built by agollum `build-web.sh --out .../nginx/html/gen1` and copied into
+`/srv/local-infra/nginx/html/gen1` (not committed, like every bundle here);
+`config.json` beside it (staging API and broker addresses, no secrets) is written
+again after each build, since the build replaces the folder. gen1-infra's
+`web`/`web-staging` containers are not routed. The API vhost points at the staging
+slot (`gen1-api-staging`, and `go-data` for `/query/`), resolved per request, so
+nginx starts with gen1 down and that vhost answers 502 until it is up. The `gen1-`
+prefix is gen1-infra's `PROJECT_NAME`.
 
 The web bundles are **bind-mounted** from `nginx/html/<app>/`; nginx serves them
 straight from the working tree. On a fresh clone each holds only a placeholder
