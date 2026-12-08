@@ -49,6 +49,12 @@ unreleased section and is copied to `v<X.Y.Z>.md` at release.
   and carries only the database name and secrets, and per-app placeholder landing
   pages live under `nginx/html/`.
 
+### Fixed
+- The SaamSaam web bundle is stored and served byte for byte as the build wrote it: `.gitattributes`
+  gains `nginx/html/** -text`, and the bundle's `index.html`, `manifest.json`, both service
+  workers, `NOTICES` and the gym catalogue JSON are restored to the build's CRLF bytes. Before,
+  `text=auto` stored them with LF, so nginx served different bytes from the build.
+
 ### Changed
 - `svc-build-env.sh` and `svc-gen-nanomq.sh` at svc-scripts 0.1.3: the generator
   takes its account list from the ACL template's `@<KEY>_USER@` tokens.
