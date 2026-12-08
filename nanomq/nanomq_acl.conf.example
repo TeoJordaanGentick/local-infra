@@ -78,7 +78,7 @@ rules = [
 		"TEL/LR/+/+/+/data", "TEL/LR/+/+/+/status", "TEL/LR/+/+/+/settingsEcho",
 		"TEL/LR/+/+/+/heart", "TEL/LR/+/+/+/error", "TEL/LR/+/+/+/diagnostics",
 		"TEL/LR/+/+/+/otaReq", "TEL/LR/+/+/+/otaState", "TEL/LR/+/+/+/cmdEcho",
-		"TEL/LR/+/+/+/nodeSetEcho/+", "TEL/LR/+/+/+/nodeCmdEcho/+"
+		"TEL/LR/+/+/+/nodeSetEcho/+", "TEL/LR/+/+/+/nodeCmdEcho/+", "TEL/LR/+/+/+/bleAudit"
 	]}
 	# ── device: downlinks addressed to it or its nodes, and the server clock.
 	{"permit": "allow", "username": "@GEN1_MQTT_LORADIAN_DEVICE_USER@", "action": "subscribe", "topics": [
