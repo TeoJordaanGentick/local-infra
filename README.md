@@ -137,7 +137,7 @@ while that stack runs.
 
 This laptop is gen1 staging only. The console is a static bundle in
 `nginx/html/gen1`, built by agollum `build-web.sh --out .../nginx/html/gen1` and copied into
-`/srv/local-infra/nginx/html/gen1` (not committed, like every bundle here);
+`/srv/local-infra/nginx/html/gen1` (not committed: bundles are untracked unless `.gitignore` names the app);
 `config.json` beside it (staging API and broker addresses, no secrets) is written
 again after each build, since the build replaces the folder. gen1-infra's
 `web`/`web-staging` containers are not routed. The API vhost points at the staging
@@ -147,7 +147,10 @@ prefix is gen1-infra's `PROJECT_NAME`.
 
 The web bundles are **bind-mounted** from `nginx/html/<app>/`; nginx serves them
 straight from the working tree. On a fresh clone each holds only a placeholder
-landing page — populate it per app (below).
+landing page — populate it per app (below). Bundles are untracked by default
+(`/nginx/html/**` in `.gitignore`). An app whose bundle this repo should carry adds
+its own un-ignore line there, as saamsaam does (`!/nginx/html/saamsaam/**`), so a
+plain `git add` picks up every new content-hashed file; never force-add past the rule.
 
 ### Per-app hostnames (`*.localhost`) — no setup
 
