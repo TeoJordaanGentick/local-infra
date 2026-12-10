@@ -1,0 +1,23 @@
+Sound assets: sources and licences
+==================================
+
+ui/*.wav  (UI cue sounds, scrum U C1)
+-------------------------------------
+boring-check.wav, boring-drag.wav, boring-add.wav, boring-delete.wav,
+pocket-teo-check.wav, pocket-teo-drag.wav, pocket-teo-add.wav,
+pocket-teo-delete.wav
+
+Source:  synthesised for SaamSaam by tool/generate_ui_sounds.dart (sine and
+         triangle tones; no samples or third-party recordings). Re-running
+         the script reproduces the files byte for byte.
+Licence: CC0 1.0 Universal (public domain dedication).
+         https://creativecommons.org/publicdomain/zero/1.0/
+
+*.mp3  (gym set-transition chimes, scrum N O2b)
+-----------------------------------------------
+alarm.mp3, among-us.mp3, cyber-cricket.mp3, granny-chime.mp3,
+seductive.mp3, shocked.mp3, spiderman.mp3, woooooaah.mp3
+
+Source:  https://www.myinstants.com (user-uploaded meme clips, found via
+         its "meme" search), downloaded by Teo.
+Licence: not verified; kept by Teo's decision (2026-12-09).
