@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <!-- Warm up the connections Google Maps uses before the first map mounts:
+       maps.googleapis.com serves the API + vector data, maps.gstatic.com the
+       sprites, khms0/khms1 the satellite imagery tiles. Saves a DNS+TLS
+       round-trip per host on the first tile paint. -->
+  <link rel="preconnect" href="https://maps.googleapis.com">
+  <link rel="preconnect" href="https://maps.gstatic.com">
+  <link rel="preconnect" href="https://khms0.googleapis.com">
+  <link rel="preconnect" href="https://khms1.googleapis.com">
+  <!-- defer: stops the Maps SDK from blocking the initial page paint; it is
+       still fully loaded long before any GoogleMap widget mounts.
+
+       libraries=marker is REQUIRED for Advanced Markers: they live in
+       google.maps.marker, which the base bundle does not include. Without
+       it every AdvancedMarker silently renders nothing — the map loads,
+       the tiles paint, and not one pin appears. Builds with no
+       GOOGLE_MAPS_MAP_ID never noticed, because those fall back to the
+       classic Marker, which is in the base bundle.
+
+       drawing comes along for the circles (irrigation radii) and polylines
+       (spiderfy legs) the dashboard draws — google_maps_flutter_web's own
+       README lists those under that library. -->
+  <script defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsqlVidnAaz_uqiDYgNuCSh3tNRZD9bUM&libraries=marker,drawing"></script>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Gentick IoT Platfrom.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="gen1">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Gen-1</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- PWA install bridge: captures the browser's beforeinstallprompt so the
+       Flutter app can offer its own "Install" button (see lib/main/pwa/).
+       Registered here in <head> so it's listening before the event fires. -->
+  <script>
+    (function () {
+      window.pwaDeferredPrompt = null;
+      window.pwaInstallAvailable = false;
+      window.pwaIsInstalled =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      // Chromium fires this when the app meets install criteria. We stash the
+      // event so we can trigger the native dialog later, on the user's click.
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.pwaDeferredPrompt = e;
+        window.pwaInstallAvailable = true;
+        window.dispatchEvent(new Event('pwaInstallAvailable'));
+      });
+
+      window.addEventListener('appinstalled', function () {
+        window.pwaDeferredPrompt = null;
+        window.pwaInstallAvailable = false;
+        window.pwaIsInstalled = true;
+        window.dispatchEvent(new Event('pwaInstallUnavailable'));
+      });
+
+      // Called from Dart. A deferred prompt can only be used once, so we
+      // consume it immediately and hide the button; if the user dismisses the
+      // native dialog, Chromium re-fires beforeinstallprompt later.
+      window.promptPwaInstall = function () {
+        var dp = window.pwaDeferredPrompt;
+        if (!dp) return Promise.resolve('unavailable');
+        window.pwaDeferredPrompt = null;
+        window.pwaInstallAvailable = false;
+        window.dispatchEvent(new Event('pwaInstallUnavailable'));
+        dp.prompt();
+        return dp.userChoice.then(function (choice) {
+          return choice.outcome; // 'accepted' | 'dismissed'
+        });
+      };
+    })();
+  </script>
+
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+
+  <style id="splash-screen-style">
+    html {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #DFF5E3;
+      background-size: 100% 100%;
+    }
+
+    .center {
+      margin: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+
+    .contain {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .stretch {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      -ms-transform: translate(-50%, 0);
+      transform: translate(-50%, 0);
+    }
+
+    .bottomLeft {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .bottomRight {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+  <script id="splash-screen-script">
+    function removeSplashFromWeb() {
+      document.getElementById("splash")?.remove();
+      document.getElementById("splash-branding")?.remove();
+      document.body.style.background = "transparent";
+    }
+  </script>
+</head>
+
+<body>
+  <picture id="splash">
+    <source
+      srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x"
+      media="(prefers-color-scheme: light)">
+    <source
+      srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x"
+      media="(prefers-color-scheme: dark)">
+    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
+  </picture>
+
+  <script>
+    const version = Date.now(); // cache-busting version
+    const script = document.createElement("script");
+    script.src = `flutter_bootstrap.js?v=${version}`;
+    script.async = true;
+    document.head.appendChild(script);
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('firebase-messaging-sw.js', {
+          scope: '/firebase-cloud-messaging-push-scope',
+        });
+      });
+
+      navigator.serviceWorker.getRegistrations().then(registrations => {
+        for (let registration of registrations) {
+          registration.update();
+        }
+      });
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        window.location.reload();
+      });
+    }
+  </script>
+
+</body>
+
+</html>
