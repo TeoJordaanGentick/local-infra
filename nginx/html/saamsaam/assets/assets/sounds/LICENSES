@@ -1,17 +1,27 @@
 Sound assets: sources and licences
 ==================================
 
-ui/*.wav  (UI cue sounds, scrum U C1)
--------------------------------------
-boring-check.wav, boring-drag.wav, boring-add.wav, boring-delete.wav,
-pocket-teo-check.wav, pocket-teo-drag.wav, pocket-teo-add.wav,
-pocket-teo-delete.wav
+ui/*.wav  (UI cue sounds, scrum U C1, reworked in U G4b)
+--------------------------------------------------------
+boring-check.wav, boring-drag.wav, boring-delete.wav,
+boring-add-bad.wav, boring-drop.wav
 
-Source:  synthesised for SaamSaam by tool/generate_ui_sounds.dart (sine and
-         triangle tones; no samples or third-party recordings). Re-running
-         the script reproduces the files byte for byte.
+Source:  synthesised for SaamSaam by tool/generate_ui_sounds.dart (sine
+         tones and, for the drop, a short seeded noise burst; no samples
+         or third-party recordings). Re-running the script reproduces the
+         files byte for byte.
 Licence: CC0 1.0 Universal (public domain dedication).
          https://creativecommons.org/publicdomain/zero/1.0/
+
+pocket-teo-add-good-{1..5}.wav, pocket-teo-add-bad-{1..5}.wav,
+pocket-teo-delete-{1..5}.wav, pocket-teo-drag-pickup-{1..5}.wav,
+pocket-teo-drag-loop-{1..5}.wav, pocket-teo-drag-drop-{1..5}.wav
+
+Source:  Teo Jordaan's own voice recordings ("Pocket Teo", 2026-12-11),
+         trimmed and levelled for SaamSaam. Drag variants 1, 2 and 4 are
+         for now copies of variants 3, 5 and 3 (all three parts each),
+         until Teo records clean takes for them (scrum U G5).
+Licence: Teo's own work, recorded for SaamSaam.
 
 *.mp3  (gym set-transition chimes, scrum N O2b)
 -----------------------------------------------
