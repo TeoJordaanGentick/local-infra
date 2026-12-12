@@ -7,7 +7,7 @@ unreleased section and is copied to `v<X.Y.Z>.md` at release.
 ## [Unreleased]
 
 ### Added
-- **gentick-hoststats** (`ghcr.io/teojordaangentick/gentick-hoststats:0.1.0-staging`):
+- **gentick-hoststats** (`ghcr.io/teojordaangentick/gentick-hoststats:0.1.0`):
   host CPU, memory, disk and per-engine and per-Postgres-database sizes on
   `http://gentick-hoststats:8080/v1/host` for app backends (saamsaam-api's operator
   stats first). `backend-net` only, no published port, read-only container, root

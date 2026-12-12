@@ -296,7 +296,7 @@ services:
   # profile with open_by_handle_at and name_to_handle_at removed, so both fail
   # with EPERM. Source and regeneration: README, "Services provided".
   gentick-hoststats:
-    image: ghcr.io/teojordaangentick/gentick-hoststats:0.1.0-staging
+    image: ghcr.io/teojordaangentick/gentick-hoststats:0.1.0
     container_name: gentick-hoststats
     restart: unless-stopped
     user: "0:0"
